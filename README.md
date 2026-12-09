@@ -1,6 +1,6 @@
 # Jorge Nicolau — Personal Website (Modern Design)
 
-This repository contains a modern, responsive personal website and accompanying online resume page. The design features a premium aesthetic utilizing a responsive sidebar layout, dual themes (light and dark), timeline modules, and polished visual identity.
+This repository contains a personal website and online resume page. The design is quiet and typographic: large headings, generous whitespace, hairline dividers, a neutral palette with a single link color, and light and dark themes.
 
 ## About this branch
 
@@ -12,22 +12,22 @@ This style was **composed with generative AI**. The layout, styles, scripts, and
 
 ## Key Features
 
-- **Responsive Fixed Sidebar**: Desktop sticky sidebar layout on the left that transitions into a compact, responsive header and menu on mobile screens.
-- **Theme Toggling**: Seamless light & dark mode theme support using CSS custom properties and an interactive toggler, persisting preference via `localStorage`.
-- **Modern Typography**: Uses Google Fonts' `Outfit` for geometric headings and `Inter` for highly readable body text.
-- **Interactive Timelines**: Structured vertical timelines for Professional Experience and Education history.
-- **Visual Skills & Expertise Grid**: Categorized tech stack groups formatted into elegant, wrapping tag badges.
-- **Language Proficiency Cards**: Organized grid display with distinct CEFR proficiency indicators (C2, B2, B1).
-- **Project Showcase Page**: Dedicated projects view with card-based highlights across academic research, AI/data initiatives, IoT engineering, and open data contributions.
-- **Geodesic 3D Background**: Theme-aware animated geodesic background rendered with Three.js (loaded from a CDN).
-- **Zero Heavy Frameworks**: Built with lightweight, vanilla HTML5, CSS3, and JavaScript; Three.js is the only external library.
+- **Resp## Key Features
+
+- **Translucent top bar**: A slim sticky navigation bar with a blurred background and a hairline that appears once the page scrolls.
+- **Typography first**: The platform system font (SF Pro on Apple devices), with Inter as the fallback elsewhere. Hierarchy comes from size and weight, not color.
+- **Spec-sheet resume**: Each resume section is a row with its title on the left and content on the right, separated by hairlines; it collapses to a single column on small screens.
+- **Light and dark themes**: Follows the operating system setting by default; the toggle in the top bar overrides it and is remembered in `localStorage`.
+- **No frameworks**: Plain HTML, CSS, and a small vanilla JavaScript file. The only external resource is the Inter web font.
+- **Print-friendly**: Navigation and footer are hidden when printing; a prebuilt PDF resume is also available for download.
 
 ## Contents
 
-- `index.html` — Personal homepage containing the main introduction and bio.
-- `projects.html` — Projects and initiatives page showcasing selected works with tech tags and outbound links.
-- `resume.html` — Detailed CV containing interactive experience timelines, education, languages, and technical skills.
-- `styles/styles.css` — Custom stylesheet defining CSS variables, layouts, and animations.
-- `js/geodesic-bg.js` — Three.js geodesic background component.
-- `images/` — Avatar and favicon image assets.
+- `index.html` — Homepage with introduction, bio, and key facts.
+- `projects.html` — Selected projects with short descriptions, technologies, and outbound links.
+- `resume.html` — Resume: profile, experience, education, languages, and skills.
+- `styles/styles.css` — Stylesheet with design tokens, layout, themes, and print rules.
+- `js/site.js` — Theme toggle and navigation bar behavior.
+- `jorge-nicolau-resume.pdf` / `jorge-nicolau-resume.md` — Downloadable and Markdown versions of the resume.
+- `images/` — Portrait and favicon.
 - `CNAME` — Custom domain routing configuration.

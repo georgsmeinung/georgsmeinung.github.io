@@ -4,142 +4,106 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jorge Nicolau - AI Solution Architect</title>
+    <title>Jorge Nicolau — AI Solution Architect</title>
+    <meta name="description" content="Jorge Nicolau, AI Solution Architect and Data/AI Practice Lead based in Buenos Aires, Argentina." />
     <link rel="icon" href="images/favicon.svg" />
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles/styles.css" />
-    <!-- Inline script to set the theme before rendering to avoid flicker -->
     <script>
         (function () {
-            const savedTheme = localStorage.getItem('theme') || 'light';
-            document.documentElement.setAttribute('data-theme', savedTheme);
+            try {
+                var t = localStorage.getItem('theme');
+                if (t) document.documentElement.setAttribute('data-theme', t);
+            } catch (e) { }
         })();
     </script>
 </head>
 
 <body>
-    <!-- 3D Three.js Geodesic Background Canvas -->
-    <canvas id="bg-canvas"></canvas>
-
-    <div class="container">
-        <!-- Sidebar Navigation -->
-        <aside>
-            <div class="profile-container">
-                <img class="profile-pic" src="images/profilebw.png" alt="Jorge Nicolau" />
-                <h1 class="sidebar-title">Jorge Nicolau</h1>
-                <p class="sidebar-subtitle">AI Solution Architect</p>
-            </div>
-
-            <div class="info-card">
-                <div class="info-item">
-                    <span class="info-label">Role</span>
-                    <span class="info-value">AI & Data Practice Lead</span>
-                </div>
-                <div class="info-item">
-                    <span class="info-label">Location</span>
-                    <span class="info-value"><a href="https://en.wikipedia.org/wiki/Buenos_Aires" target="_blank">Buenos
-                            Aires, AR</a></span>
-                </div>
-                <div class="info-item">
-                    <span class="info-label">Current Org</span>
-                    <span class="info-value"><a href="https://www.capgemini.com/" target="_blank">Capgemini</a></span>
-                </div>
-            </div>
-
-            <nav>
-                <h5>Navigation</h5>
-                <ul>
-                    <li><a href="index.html" class="active">About Me</a></li>
-                    <li><a href="projects.html">Projects</a></li>
-                    <li><a href="resume.html">Resume / CV</a></li>
-                    <li><a href="https://www.linkedin.com/in/jorgenicolau/" target="_blank">LinkedIn</a></li>
-                    <li><a href="https://github.com/georgsmeinung" target="_blank">GitHub</a></li>
-                </ul>
+    <header class="nav">
+        <div class="wrap">
+            <a class="nav-brand" href="index.html">Jorge Nicolau</a>
+            <nav class="nav-links" aria-label="Main">
+                <a href="index.html" aria-current="page">About</a>
+                <a href="projects.html">Projects</a>
+                <a href="resume.html">Resume</a>
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+                </button>
             </nav>
+        </div>
+    </header>
 
-            <div class="theme-toggle-container">
-                <span class="theme-label">Dark Mode</span>
-                <label class="theme-switch">
-                    <input type="checkbox" id="theme-toggle-checkbox">
-                    <span class="slider"></span>
-                </label>
-            </div>
-        </aside>
-
-        <!-- Main Content -->
-        <main>
-            <header>
+    <main>
+        <section class="hero">
+            <div class="wrap">
+                <img class="avatar" src="images/profilebw.png" alt="Portrait of Jorge Nicolau" width="112" height="112" />
+                <p class="eyebrow">AI Solution Architect</p>
                 <h1>Jorge Nicolau</h1>
-                <p class="lead-subtitle">AI Solution Architect &amp; Cloud Custom Architecture + Data/AI Practice Lead
-                </p>
-                <div class="badges-row">
-                    <span class="badge-pill badge-blue">Cloud Platforms</span>
-                    <span class="badge-pill badge-teal">Agentic AI SWE</span>
-                    <span class="badge-pill badge-gray">MLOps</span>
-                    <span class="badge-pill badge-orange">Master in Data Sciences (Candidate)</span>
+                <p class="lead">Cloud &amp; Custom Architecture and Data/AI Practice Lead at Capgemini, based in Buenos Aires.</p>
+                <div class="actions">
+                    <a class="more" href="resume.html">Read the resume</a>
+                    <a class="more" href="projects.html">See projects</a>
                 </div>
-            </header>
+            </div>
+        </section>
 
-            <section id="about">
-                <h2>About Me</h2>
-                <article>
+        <section class="section section-alt" id="about">
+            <div class="wrap">
+                <h2 class="section-title">About</h2>
+                <div class="prose">
                     <p>
-                        Hey there! I’m a Cloud & AI Lead based in Buenos Aires, Argentina, driven by a deep love for building technology that scales. Day-to-day, I specialize in designing and architecting high-availability distributed systems, but lately, my main focus has been diving deep into modern AI, Agentic Engineering, and LLM Engineering. A lot of this hands-on focus comes straight out of my ongoing Master’s in Data Science at Universidad Austral, where I’ve been researching and experimenting with agent-based systems and language models.
+                        Hey there! I’m a Cloud &amp; AI Lead based in Buenos Aires, Argentina, driven by a deep love for building technology that scales. Day-to-day, I specialize in designing and architecting high-availability distributed systems, but lately, my main focus has been diving deep into modern AI, Agentic Engineering, and LLM Engineering. A lot of this hands-on focus comes straight out of my ongoing Master’s in Data Science at Universidad Austral, where I’ve been researching and experimenting with agent-based systems and language models.
                     </p>
                     <p>
-                        I hold a degree in Computer Science from Universidad Tecnológica Nacional, and over the years, my primary toolkit has evolved around Python, Node.js, Java, C#, and major cloud platforms—plus plenty of exposure to Big Data, IoT, and Blockchain. Right now, I lead the Cloud & Custom Architecture + Data/AI Practice at Capgemini. Before this, I spent years refining my skills at places like Okta, Viterra, NTT Data, GlobalLogic, and Chazki.
-                    </p>    
+                        I hold a degree in Computer Science from Universidad Tecnológica Nacional, and over the years, my primary toolkit has evolved around Python, Node.js, Java, C#, and major cloud platforms—plus plenty of exposure to Big Data, IoT, and Blockchain. Right now, I lead the Cloud &amp; Custom Architecture + Data/AI Practice at Capgemini. Before this, I spent years refining my skills at places like Okta, Viterra, NTT Data, GlobalLogic, and Chazki.
+                    </p>
                     <p>
                         Outside of work, I’m a big-time traveler and a tech enthusiast who loves experimenting with new tools and emerging technologies just for the fun of it. I’m also a bit of a polyglot (currently fluent in 6 languages), a total map geek, and an avid reader of science, sci-fi, and history. Whenever I'm not tweaking code or learning a new tech stack, you'll probably find me planning my next trip or diving down a history rabbit hole!
                     </p>
-                </article>
-                <div style="margin-top: 2.5rem;">
-                    <a href="resume.html" class="btn-link">View Detailed Resume &rarr;</a>
-                    <a href="https://www.linkedin.com/in/jorgenicolau/" target="_blank" class="btn-link">LinkedIn
-                        Profile &nearrow;</a>
-                    <a href="projects.html" class="btn-link">Learn about my projects &nearrow;</a>
                 </div>
-            </section>
-            <br /><br />
-            <footer>
-                <p>
-                    &copy;2026 by Jorge Nicolau - v:<a
-                        href="https://github.com/georgsmeinung/georgsmeinung.github.io/tree/modern"
-                        target="_blank">2026.0825-modern</a>
-                </p>
-            </footer>
-        </main>
-    </div>
+            </div>
+        </section>
 
-    <!-- Theme toggling script -->
-    <script>
-        const toggleCheckbox = document.getElementById('theme-toggle-checkbox');
+        <section>
+            <div class="wrap">
+                <dl class="facts">
+                    <div>
+                        <dt>Role</dt>
+                        <dd>AI &amp; Data Practice Lead</dd>
+                    </div>
+                    <div>
+                        <dt>Currently at</dt>
+                        <dd><a href="https://www.capgemini.com/" target="_blank" rel="noopener">Capgemini</a></dd>
+                    </div>
+                    <div>
+                        <dt>Based in</dt>
+                        <dd>Buenos Aires, Argentina</dd>
+                    </div>
+                    <div>
+                        <dt>Studying</dt>
+                        <dd>Master in Data Science, Universidad Austral</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+    </main>
 
-        // Initial setup based on current theme attribute
-        const currentTheme = document.documentElement.getAttribute('data-theme');
-        if (currentTheme === 'dark') {
-            toggleCheckbox.checked = true;
-        }
+    <footer class="footer">
+        <div class="wrap">
+            <p>Copyright &copy; 2026 Jorge Nicolau</p>
+            <nav aria-label="Elsewhere">
+                <a href="https://www.linkedin.com/in/jorgenicolau/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://github.com/georgsmeinung" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://github.com/georgsmeinung/georgsmeinung.github.io/tree/modern" target="_blank" rel="noopener">Source</a>
+            </nav>
+        </div>
+    </footer>
 
-        toggleCheckbox.addEventListener('change', function () {
-            if (this.checked) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                localStorage.setItem('theme', 'dark');
-            } else {
-                document.documentElement.setAttribute('data-theme', 'light');
-                localStorage.setItem('theme', 'light');
-            }
-        });
-    </script>
-
-    <!-- Three.js Library & Geodesic Background -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="js/geodesic-bg.js"></script>
+    <script src="js/site.js"></script>
 </body>
 
 </html>

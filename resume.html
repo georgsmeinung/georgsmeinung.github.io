@@ -4,546 +4,270 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jorge Nicolau - Resume</title>
+    <title>Resume — Jorge Nicolau</title>
+    <meta name="description" content="Resume of Jorge Nicolau, AI Solution Architect and Data/AI Practice Lead." />
     <link rel="icon" href="images/favicon.svg" />
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles/styles.css" />
-    <!-- Inline script to set the theme before rendering to avoid flicker -->
     <script>
         (function () {
-            const savedTheme = localStorage.getItem('theme') || 'light';
-            document.documentElement.setAttribute('data-theme', savedTheme);
+            try {
+                var t = localStorage.getItem('theme');
+                if (t) document.documentElement.setAttribute('data-theme', t);
+            } catch (e) { }
         })();
     </script>
 </head>
 
 <body>
-    <!-- 3D Three.js Geodesic Background Canvas -->
-    <canvas id="bg-canvas"></canvas>
-
-    <div class="container">
-        <!-- Sidebar Navigation -->
-        <aside>
-            <div class="profile-container">
-                <img class="profile-pic" src="images/profilebw.png" alt="Jorge Nicolau" />
-                <h1 class="sidebar-title">Jorge Nicolau</h1>
-                <p class="sidebar-subtitle">AI Solution Architect</p>
-            </div>
-
-            <div class="info-card">
-                <div class="info-item">
-                    <span class="info-label">Role</span>
-                    <span class="info-value">AI & Data Practice Lead</span>
-                </div>
-                <div class="info-item">
-                    <span class="info-label">Location</span>
-                    <span class="info-value"><a href="https://en.wikipedia.org/wiki/Buenos_Aires" target="_blank">Buenos
-                            Aires, AR</a></span>
-                </div>
-                <div class="info-item">
-                    <span class="info-label">Current Org</span>
-                    <span class="info-value"><a href="https://www.capgemini.com/" target="_blank">Capgemini</a></span>
-                </div>
-            </div>
-
-            <nav>
-                <h5>Navigation</h5>
-                <ul>
-                    <li><a href="index.html">About Me</a></li>
-                    <li><a href="projects.html">Projects</a></li>
-                    <li><a href="resume.html" class="active">Resume / CV</a></li>
-                    <li><a href="https://www.linkedin.com/in/jorgenicolau/" target="_blank">LinkedIn</a></li>
-                    <li><a href="https://github.com/georgsmeinung" target="_blank">GitHub</a></li>
-                </ul>
+    <header class="nav">
+        <div class="wrap">
+            <a class="nav-brand" href="index.html">Jorge Nicolau</a>
+            <nav class="nav-links" aria-label="Main">
+                <a href="index.html">About</a>
+                <a href="projects.html">Projects</a>
+                <a href="resume.html" aria-current="page">Resume</a>
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+                </button>
             </nav>
+        </div>
+    </header>
 
-            <div class="theme-toggle-container">
-                <span class="theme-label">Dark Mode</span>
-                <label class="theme-switch">
-                    <input type="checkbox" id="theme-toggle-checkbox">
-                    <span class="slider"></span>
-                </label>
+    <main>
+        <section class="hero hero-compact">
+            <div class="wrap">
+                <h1>Resume</h1>
+                <p class="lead">AI &amp; Data Practice Lead &middot; Buenos Aires, Argentina</p>
+                <div class="actions no-print">
+                    <a class="more" href="jorge-nicolau-resume.pdf" download>Download PDF</a>
+                    <a class="out" href="https://www.linkedin.com/in/jorgenicolau/" target="_blank" rel="noopener">LinkedIn</a>
+                    <a class="out" href="https://github.com/georgsmeinung" target="_blank" rel="noopener">GitHub</a>
+                </div>
             </div>
-        </aside>
+        </section>
 
-        <!-- Main Content -->
-        <main>
-            <div id="top"></div>
-            <header>
-                <h1>Jorge Nicolau</h1>
-                <p class="lead-subtitle">Professional Resume &amp; Experience Timeline</p>
-                <div class="badges-row">
-                    <a href="https://www.linkedin.com/in/jorgenicolau/" target="_blank"
-                        class="badge-pill badge-blue">LinkedIn Profile</a>
-                    <a href="https://github.com/georgsmeinung" target="_blank" class="badge-pill badge-teal">GitHub
-                        Account</a>
-                    <span class="badge-pill badge-gray">AI & Data Practice Lead</span>
-                    <span class="badge-pill badge-orange">Buenos Aires, Argentina</span>
-                    <a href="jorge-nicolau-resume.pdf" download class="badge-pill badge-blue no-print" style="border: 1px solid var(--primary-border); display: inline-flex; align-items: center; gap: 4px;">📄 Download PDF</a>
-                </div>
-            </header>
-
-            <!-- PROFILE SECTION -->
-            <section id="profile">
-                <h2>Profile Summary</h2>
-                <div class="alert-box">
-                    <p>
-                        Senior AI Solutions Architect with extensive expertise in designing, implementing, and governing high-impact technology solutions across the cloud-native and custom application landscapes. Proficient in Java, C#, and major cloud platforms, driving architectural excellence through strategic technology selection and hands-on delivery. Educational foundation includes a B.S. in Computer Engineering from UTN, complemented by an ongoing M.D. in Data Science at Universidad Austral, where research and practice focus on machine learning, advanced analytics, and the engineering of Agentic AI systems. Expert at bridging the gap between software architecture, data engineering, and AI-enabled development, leveraging DevOps and MLOps principles—including CI/CD, reproducibility, and environment automation—to ensure operational excellence. Actively integrates Generative AI and Agentic AI-first practices for code refactoring, architecture analysis, and automated decision support, implementing AI SDLC with SDD and Agentic Engineering solutions, with a steadfast commitment to building scalable, secure, and resilient enterprise ecosystems.
-                    </p>
+        <div class="wrap page-end">
+            <section class="spec" id="profile">
+                <h2>Profile</h2>
+                <div class="spec-body">
+                    <p>Senior AI Solutions Architect with extensive expertise in designing, implementing, and governing high-impact technology solutions across the cloud-native and custom application landscapes. Proficient in Java, C#, and major cloud platforms, driving architectural excellence through strategic technology selection and hands-on delivery. Educational foundation includes a B.S. in Computer Engineering from UTN, complemented by an ongoing M.D. in Data Science at Universidad Austral, where research and practice focus on machine learning, advanced analytics, and the engineering of Agentic AI systems. Expert at bridging the gap between software architecture, data engineering, and AI-enabled development, leveraging DevOps and MLOps principles—including CI/CD, reproducibility, and environment automation—to ensure operational excellence. Actively integrates Generative AI and Agentic AI-first practices for code refactoring, architecture analysis, and automated decision support, implementing AI SDLC with SDD and Agentic Engineering solutions, with a steadfast commitment to building scalable, secure, and resilient enterprise ecosystems.</p>
                 </div>
             </section>
 
-            <!-- EXPERIENCE SECTION -->
-            <section id="experience">
-                <h2>Professional Experience</h2>
-                <div class="timeline">
-                    <!-- Capgemini -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-header">
-                            <h3 class="timeline-title">Cloud &amp; Custom Architecture + Data/AI Practice Lead</h3>
-                            <span class="timeline-date">Oct 2025 - Current</span>
-                        </div>
-                        <div class="timeline-company"><a href="https://www.capgemini.com/" target="_blank">Capgemini</a>
-                        </div>
-                        <div class="timeline-content">
-                            <p>
-                                Lead the definition, evolution, and adoption of engineering best practices across cloud platforms, custom application architectures, and Data Science and Machine Learning ecosystems, aligning solutions with client technology landscapes and business objectives while integrating AI-driven development paradigms. Act as a technical and architectural advisor for new initiatives, designing scalable, secure, and resilient software, data, and ML solutions using proven patterns, corporate standards, and advanced engineering practices. Define and govern cross-domain practices spanning software engineering, data engineering, and ML lifecycle management, with strong emphasis on code quality, data integrity, reproducibility, security, and operational excellence. Drive adoption of Agentic AI Software Engineering through Spec‑Driven Development (SDD) using frameworks such as GitHub SpecKit and OpenSpec; this implementation enables teams to define executable specifications that AI agents consume to generate, validate, and evolve codebases in a controlled, auditable, and repeatable way. Develop specialized agents for automated software architecture assessment, enabling continuous evaluation of system design against established patterns and quality attributes. Design a Memory Router and Memory Service specifically optimized to reduce token consumption by intelligently managing context persistence and retrieval across agentic workflows. Promote the use of tools such as GitHub Copilot CLI, OpenCode, Gemini CLI, and Claude Code to enhance productivity across code generation, testing, documentation, and analysis. Enable DevOps and MLOps practices with CI/CD and CI/CT pipelines, automation, and governed promotion of applications, data pipelines, and ML models. Leverage Generative AI and agentic workflows to improve development efficiency, observability, root cause analysis, and model diagnostics. Lead legacy modernization initiatives using documentation-driven and AI-assisted reverse engineering to transform monolithic systems into scalable, maintainable architectures, while mentoring multidisciplinary teams in AI-augmented, specification-first delivery practices.
-                            </p>
-                            <div style="margin-top: 0.5rem;">
-                                <strong>Focus:</strong> Cloud Platforms, Custom application stacks, DevOps and CI/CD,
-                                Software &amp; Data Architectures, Data Science and MLOps, Generative &amp; Agentic AI,
-                                Legacy modernization.
+            <section class="spec" id="experience">
+                <h2>Experience</h2>
+                <div class="spec-body">
+                        <article class="entry">
+                            <div class="entry-head">
+                                <h3>Cloud &amp; Custom Architecture + Data/AI Practice Lead</h3>
+                                <span class="entry-date">Oct 2025 – Present</span>
                             </div>
-                        </div>
-                    </div>
+                            <p class="entry-org"><a href="https://www.capgemini.com/" target="_blank" rel="noopener">Capgemini</a></p>
+                            <p class="entry-text">Lead the definition, evolution, and adoption of engineering best practices across cloud platforms, custom application architectures, and Data Science and Machine Learning ecosystems, aligning solutions with client technology landscapes and business objectives while integrating AI-driven development paradigms. Act as a technical and architectural advisor for new initiatives, designing scalable, secure, and resilient software, data, and ML solutions using proven patterns, corporate standards, and advanced engineering practices. Define and govern cross-domain practices spanning software engineering, data engineering, and ML lifecycle management, with strong emphasis on code quality, data integrity, reproducibility, security, and operational excellence. Drive adoption of Agentic AI Software Engineering through Spec‑Driven Development (SDD) using frameworks such as GitHub SpecKit and OpenSpec; this implementation enables teams to define executable specifications that AI agents consume to generate, validate, and evolve codebases in a controlled, auditable, and repeatable way. Develop specialized agents for automated software architecture assessment, enabling continuous evaluation of system design against established patterns and quality attributes. Design a Memory Router and Memory Service specifically optimized to reduce token consumption by intelligently managing context persistence and retrieval across agentic workflows. Promote the use of tools such as GitHub Copilot CLI, OpenCode, Gemini CLI, and Claude Code to enhance productivity across code generation, testing, documentation, and analysis. Enable DevOps and MLOps practices with CI/CD and CI/CT pipelines, automation, and governed promotion of applications, data pipelines, and ML models. Leverage Generative AI and agentic workflows to improve development efficiency, observability, root cause analysis, and model diagnostics. Lead legacy modernization initiatives using documentation-driven and AI-assisted reverse engineering to transform monolithic systems into scalable, maintainable architectures, while mentoring multidisciplinary teams in AI-augmented, specification-first delivery practices.</p>
+                            <p class="entry-focus"><span class="label">Focus</span>Cloud Platforms, Custom application stacks, DevOps and CI/CD, Software &amp; Data Architectures, Data Science and MLOps, Generative &amp; Agentic AI, Legacy modernization.</p>
+                        </article>
 
-                    <!-- Viterra -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-header">
-                            <h3 class="timeline-title">South America IT Regional Architect</h3>
-                            <span class="timeline-date">Jun 2024 - Sep 2025</span>
-                        </div>
-                        <div class="timeline-company"><a href="https://www.viterra.com/" target="_blank">Viterra /
-                                Bunge</a></div>
-                        <div class="timeline-content">
-                            <p>
-                                Responsible for designing and advising on the technology infrastructure and systems that support the organization's business operations, providing guidance to ensure the IT environment is scalable, secure, and aligned with strategic objectives. Key responsibilities include developing and maintaining the overall architecture framework and IT strategy in collaboration with stakeholders, and designing end-to-end solutions for IT systems—spanning hardware, software, network, and cloud-based systems—while ensuring scalability and security. This role involves designing and implementing system integration strategies to ensure seamless communication and data exchange. Furthermore, it encompasses risk management, establishing IT governance policies and best practices, and evaluating/selecting third-party products and services through vendor management. The role requires close collaboration with IT professionals and involves creating and maintaining detailed architectural documentation, including blueprints and roadmaps. I have also led the exploratory usage of local LLM and RAG solutions to enable natural language querying of operational data.
-                            </p>
-                            <div style="margin-top: 0.5rem;">
-                                <strong>Focus:</strong> Enterprise Architecture, Data Architecture, and Software
-                                Architecture Assessment.
+                        <article class="entry">
+                            <div class="entry-head">
+                                <h3>South America IT Regional Architect</h3>
+                                <span class="entry-date">Jun 2024 – Sep 2025</span>
                             </div>
-                        </div>
-                    </div>
+                            <p class="entry-org"><a href="https://www.viterra.com/" target="_blank" rel="noopener">Viterra / Bunge</a></p>
+                            <p class="entry-text">Responsible for designing and advising on the technology infrastructure and systems that support the organization's business operations, providing guidance to ensure the IT environment is scalable, secure, and aligned with strategic objectives. Key responsibilities include developing and maintaining the overall architecture framework and IT strategy in collaboration with stakeholders, and designing end-to-end solutions for IT systems—spanning hardware, software, network, and cloud-based systems—while ensuring scalability and security. This role involves designing and implementing system integration strategies to ensure seamless communication and data exchange. Furthermore, it encompasses risk management, establishing IT governance policies and best practices, and evaluating/selecting third-party products and services through vendor management. The role requires close collaboration with IT professionals and involves creating and maintaining detailed architectural documentation, including blueprints and roadmaps. I have also led the exploratory usage of local LLM and RAG solutions to enable natural language querying of operational data.</p>
+                            <p class="entry-focus"><span class="label">Focus</span>Enterprise Architecture, Data Architecture, and Software Architecture Assessment.</p>
+                        </article>
 
-                    <!-- Chazki -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-header">
-                            <h3 class="timeline-title">Solution Architecture Expert</h3>
-                            <span class="timeline-date">Sep 2023 - May 2024</span>
-                        </div>
-                        <div class="timeline-company"><a href="https://www.chazki.com/" target="_blank">Chazki</a></div>
-                        <div class="timeline-content">
-                            <p>Oversaw system architecture assessment and provide recommendations, focusing on the
-                                design of improved components and guiding teams on best practices for architecture
-                                patterns implementation, testing, and usability. A major initiative was consolidating
-                                multiple application stacks into a single, new Agnostic Cloud Deployment Framework. This
-                                role required designing efficient, secure, and scalable hardware, software, and
-                                infrastructure solutions. Key responsibilities included project planning, selecting
-                                appropriate technologies, implementing a strong security approach, and optimizing system
-                                performance, troubleshooting, maintenance, and evolution to meet changing business
-                                needs. I was also responsible for maintaining detailed documentation, assessing and
-                                mitigating risks, establishing technical standards, and collaborating closely with
-                                development teams.</p>
-                            <div style="margin-top: 0.5rem;">
-                                <strong>Focus:</strong> Cloud Solutions Architecture, Microservices Architecture, IoT
-                                Architecture, DevOps.
+                        <article class="entry">
+                            <div class="entry-head">
+                                <h3>Solution Architecture Expert</h3>
+                                <span class="entry-date">Sep 2023 – May 2024</span>
                             </div>
-                        </div>
-                    </div>
+                            <p class="entry-org"><a href="https://www.chazki.com/" target="_blank" rel="noopener">Chazki</a></p>
+                            <p class="entry-text">Oversaw system architecture assessment and provide recommendations, focusing on the design of improved components and guiding teams on best practices for architecture patterns implementation, testing, and usability. A major initiative was consolidating multiple application stacks into a single, new Agnostic Cloud Deployment Framework. This role required designing efficient, secure, and scalable hardware, software, and infrastructure solutions. Key responsibilities included project planning, selecting appropriate technologies, implementing a strong security approach, and optimizing system performance, troubleshooting, maintenance, and evolution to meet changing business needs. I was also responsible for maintaining detailed documentation, assessing and mitigating risks, establishing technical standards, and collaborating closely with development teams.</p>
+                            <p class="entry-focus"><span class="label">Focus</span>Cloud Solutions Architecture, Microservices Architecture, IoT Architecture, DevOps.</p>
+                        </article>
 
-                    <!-- Auth0 / Okta -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-header">
-                            <h3 class="timeline-title">Solutions Architect</h3>
-                            <span class="timeline-date">Nov 2020 - Aug 2023</span>
-                        </div>
-                        <div class="timeline-company"><a href="https://auth0.com" target="_blank">Auth0 / Okta</a></div>
-                        <div class="timeline-content">
-                            <p>Solutions Architect responsible for the Customer Identity Cloud (CIC, formerly Auth0)
-                                implementation and best practice coaching for largest customers. Architect and lead the
-                                integration of CIC solutions by translating complex business and security requirements
-                                into actionable technical designs, requiring deep identity management knowledge. Applied
-                                advanced solution design principles to define customer solutions, scope efforts, and
-                                provide technical leadership while leading cross-functional teams across Okta. Key
-                                responsibilities included assisting customers with architecting, planning, developing,
-                                and applying governance for CIC integrations; conducting quality and product usage
-                                checks; and developing project plans, issue logs, and status reports.</p>
-                            <div style="margin-top: 0.5rem;">
-                                <strong>Focus:</strong> Customer Identity and Access Management (CIAM), CIC Platform
-                                Extensibility, adapting authentication flows, API RBAC enforcement with OAuth 2.0, and
-                                Apps Users Authentication and Authorization with OIDC.
+                        <article class="entry">
+                            <div class="entry-head">
+                                <h3>Solutions Architect</h3>
+                                <span class="entry-date">Nov 2020 – Aug 2023</span>
                             </div>
-                        </div>
-                    </div>
+                            <p class="entry-org"><a href="https://auth0.com" target="_blank" rel="noopener">Auth0 / Okta</a></p>
+                            <p class="entry-text">Solutions Architect responsible for the Customer Identity Cloud (CIC, formerly Auth0) implementation and best practice coaching for largest customers. Architect and lead the integration of CIC solutions by translating complex business and security requirements into actionable technical designs, requiring deep identity management knowledge. Applied advanced solution design principles to define customer solutions, scope efforts, and provide technical leadership while leading cross-functional teams across Okta. Key responsibilities included assisting customers with architecting, planning, developing, and applying governance for CIC integrations; conducting quality and product usage checks; and developing project plans, issue logs, and status reports.</p>
+                            <p class="entry-focus"><span class="label">Focus</span>Customer Identity and Access Management (CIAM), CIC Platform Extensibility, adapting authentication flows, API RBAC enforcement with OAuth 2.0, and Apps Users Authentication and Authorization with OIDC.</p>
+                        </article>
 
-                    <!-- GlobalLogic -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-header">
-                            <h3 class="timeline-title">Senior Solutions Architect</h3>
-                            <span class="timeline-date">Jul 2019 - Oct 2020</span>
-                        </div>
-                        <div class="timeline-company"><a href="https://www.globallogic.com/latam/"
-                                target="_blank">GlobalLogic Latam</a></div>
-                        <div class="timeline-content">
-                            <p>As a strategic designer and planner of solutions in a technology environment, I led the
-                                process of developing solutions that fit an enterprise architecture from a business,
-                                information, and technical standpoint. My core responsibilities included designing
-                                applications and services in solution development teams to mesh ideally with the
-                                enterprise environment, controlling solution development, and making technical decisions
-                                to positively impact business outcomes by advising on technology utilization. I was
-                                responsible for assessing existing systems architecture, conducting architectural system
-                                evaluations, and recommending solutions in collaboration with business and technical
-                                staff. This involved selecting the most appropriate technology stack, balancing project
-                                and enterprise architectural concerns, and performing resource evaluations. Furthermore,
-                                I advised on risks related to third-party frameworks/platforms, recommended best
-                                practices, and prepared specifications that set solution parameters and final delivery
-                                boundaries. The role also included supporting the sales process, developing and raising
-                                awareness of internal Architecture practice, and assessing new technologies through
-                                proofs of concept and creation of solution prototypes.</p>
-                            <div style="margin-top: 0.5rem;">
-                                <strong>Focus:</strong> Cloud Solutions Architecture, Microservices Architecture,
-                                DevOps, Business analysis, and Project and product management.
+                        <article class="entry">
+                            <div class="entry-head">
+                                <h3>Senior Solutions Architect</h3>
+                                <span class="entry-date">Jul 2019 – Oct 2020</span>
                             </div>
-                        </div>
-                    </div>
+                            <p class="entry-org"><a href="https://www.globallogic.com/latam/" target="_blank" rel="noopener">GlobalLogic Latam</a></p>
+                            <p class="entry-text">As a strategic designer and planner of solutions in a technology environment, I led the process of developing solutions that fit an enterprise architecture from a business, information, and technical standpoint. My core responsibilities included designing applications and services in solution development teams to mesh ideally with the enterprise environment, controlling solution development, and making technical decisions to positively impact business outcomes by advising on technology utilization. I was responsible for assessing existing systems architecture, conducting architectural system evaluations, and recommending solutions in collaboration with business and technical staff. This involved selecting the most appropriate technology stack, balancing project and enterprise architectural concerns, and performing resource evaluations. Furthermore, I advised on risks related to third-party frameworks/platforms, recommended best practices, and prepared specifications that set solution parameters and final delivery boundaries. The role also included supporting the sales process, developing and raising awareness of internal Architecture practice, and assessing new technologies through proofs of concept and creation of solution prototypes.</p>
+                            <p class="entry-focus"><span class="label">Focus</span>Cloud Solutions Architecture, Microservices Architecture, DevOps, Business analysis, and Project and product management.</p>
+                        </article>
 
-                    <!-- everis / NTT Data -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-header">
-                            <h3 class="timeline-title">Technology Manager</h3>
-                            <span class="timeline-date">Oct 2006 - Jun 2019</span>
-                        </div>
-                        <div class="timeline-company"><a href="https://es.nttdata.com/" target="_blank">everis / NTT
-                                Data</a></div>
-                        <div class="timeline-content">
-                            <p>I led complex technology projects across banking, insurance, telecom, and energy sectors,
-                                bridging business needs with development teams and external vendors. I designed
-                                scalable, high-availability architectures, integrating legacy core systems with modern
-                                web, mobile, and cloud solutions to ensure interoperability, resilience, and alignment
-                                with strategic objectives. I focused on modernizing front-ends and building integration
-                                layers to decouple user experience from monolithic backends. I designed and oversaw
-                                software architectures, middleware, REST APIs, SOA, and big data solutions with an
-                                emphasis on scalability and operational continuity. I led multidisciplinary teams and
-                                coordinated external vendors, managing resources, schedules, and risk. I drove
-                                technology PoCs and pilots with Node.js, AngularJS, Docker, Cloudera, IBM WebSphere, and
-                                Oracle SOA Suite, setting adoption guidelines and best practices. My role included
-                                supporting pre-sales and proposal development, providing architectural vision and
-                                technical feasibility aligned with business goals, along with project delivery support.
-                                I led the design and implementation of Cloud Solutions on AWS, MS Azure, and Google CP, as
-                                well as Big Data Architectures on Hadoop and Cloudera. I focused on the design and
-                                implementation of generic System Architectures, suitable tech stacks, best practices,
-                                high availability, and microservices orientation. The position involved assessment and
-                                advisory of existing architectures, research and Proofs of Concept with emerging
-                                technologies, development of internal Digital Architecture Knowledge Practices, advice
-                                on methodology and corporate tool usage, coordination with the Corporate Tech Team, and
-                                internal R&D projects following and coordination.</p>
-                        </div>
-                    </div>
+                        <article class="entry">
+                            <div class="entry-head">
+                                <h3>Technology Manager</h3>
+                                <span class="entry-date">Oct 2006 – Jun 2019</span>
+                            </div>
+                            <p class="entry-org"><a href="https://es.nttdata.com/" target="_blank" rel="noopener">everis / NTT Data</a></p>
+                            <p class="entry-text">I led complex technology projects across banking, insurance, telecom, and energy sectors, bridging business needs with development teams and external vendors. I designed scalable, high-availability architectures, integrating legacy core systems with modern web, mobile, and cloud solutions to ensure interoperability, resilience, and alignment with strategic objectives. I focused on modernizing front-ends and building integration layers to decouple user experience from monolithic backends. I designed and oversaw software architectures, middleware, REST APIs, SOA, and big data solutions with an emphasis on scalability and operational continuity. I led multidisciplinary teams and coordinated external vendors, managing resources, schedules, and risk. I drove technology PoCs and pilots with Node.js, AngularJS, Docker, Cloudera, IBM WebSphere, and Oracle SOA Suite, setting adoption guidelines and best practices. My role included supporting pre-sales and proposal development, providing architectural vision and technical feasibility aligned with business goals, along with project delivery support. I led the design and implementation of Cloud Solutions on AWS, MS Azure, and Google CP, as well as Big Data Architectures on Hadoop and Cloudera. I focused on the design and implementation of generic System Architectures, suitable tech stacks, best practices, high availability, and microservices orientation. The position involved assessment and advisory of existing architectures, research and Proofs of Concept with emerging technologies, development of internal Digital Architecture Knowledge Practices, advice on methodology and corporate tool usage, coordination with the Corporate Tech Team, and internal R&D projects following and coordination.</p>
+                        </article>
 
-                    <!-- DMR Consulting / Fujitsu -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-header">
-                            <h3 class="timeline-title">Information Systems Consultant</h3>
-                            <span class="timeline-date">Dec 2000 - Sep 2006</span>
-                        </div>
-                        <div class="timeline-company"><a
-                                href="https://www.fujitsu.com/us/microsite/management-consulting-services/"
-                                target="_blank">DMR Consulting / Fujitsu Consulting</a></div>
-                        <div class="timeline-content">
-                            <p>I led and participated in international technology consulting projects for the financial
-                                services, insurance, telecom, healthcare, and European government sectors. My
-                                responsibilities included Architecture &amp; System Design, where I defined and
-                                implemented multichannel architectures, integrated heterogeneous platforms (J2EE, .NET,
-                                SAP, AS/400, mainframes), and designed scalable solutions focused on interoperability
-                                and performance. For Project &amp; Team Leadership, I coordinated distributed teams
-                                across Argentina, Brazil, Mexico, Venezuela, the U.S., and Europe, delivering onshore
-                                and offshore projects under strict international quality standards. In Application
-                                Development &amp; Evolution, I built multilingual web applications, core commercial
-                                systems, and financial front-ends using Java/J2EE, C#, ASP.NET, VB6, T-SQL, Informix,
-                                Oracle, and SQL Server. I ensured Enterprise Integration &amp; Middleware using
-                                WebLogic, iPlanet, SunONE, Vitria, MQSeries, and MSMQ to guarantee reliable enterprise
-                                interoperability. Furthermore, I handled Technology Evaluation &amp; PoCs by conducting
-                                architecture assessments, providing strategic recommendations, delivering
-                                proof-of-concepts for new platforms, and defining technology roadmaps for global
-                                clients. This role consolidated my expertise as a Solutions Architect, enabling me to
-                                bridge technology vision with business strategy and manage the complexity of
-                                mission-critical projects in multinational environments.</p>
-                        </div>
-                    </div>
+                        <article class="entry">
+                            <div class="entry-head">
+                                <h3>Information Systems Consultant</h3>
+                                <span class="entry-date">Dec 2000 – Sep 2006</span>
+                            </div>
+                            <p class="entry-org"><a href="https://www.fujitsu.com/us/microsite/management-consulting-services/" target="_blank" rel="noopener">DMR Consulting / Fujitsu Consulting</a></p>
+                            <p class="entry-text">I led and participated in international technology consulting projects for the financial services, insurance, telecom, healthcare, and European government sectors. My responsibilities included Architecture &amp; System Design, where I defined and implemented multichannel architectures, integrated heterogeneous platforms (J2EE, .NET, SAP, AS/400, mainframes), and designed scalable solutions focused on interoperability and performance. For Project &amp; Team Leadership, I coordinated distributed teams across Argentina, Brazil, Mexico, Venezuela, the U.S., and Europe, delivering onshore and offshore projects under strict international quality standards. In Application Development &amp; Evolution, I built multilingual web applications, core commercial systems, and financial front-ends using Java/J2EE, C#, ASP.NET, VB6, T-SQL, Informix, Oracle, and SQL Server. I ensured Enterprise Integration &amp; Middleware using WebLogic, iPlanet, SunONE, Vitria, MQSeries, and MSMQ to guarantee reliable enterprise interoperability. Furthermore, I handled Technology Evaluation &amp; PoCs by conducting architecture assessments, providing strategic recommendations, delivering proof-of-concepts for new platforms, and defining technology roadmaps for global clients. This role consolidated my expertise as a Solutions Architect, enabling me to bridge technology vision with business strategy and manage the complexity of mission-critical projects in multinational environments.</p>
+                        </article>
                 </div>
             </section>
 
-            <!-- EDUCATION SECTION -->
-            <section id="education">
+            <section class="spec" id="education">
                 <h2>Education</h2>
-                <div class="timeline">
-                    <!-- Austral -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-header">
-                            <h3 class="timeline-title">Magister en Ciencia de Datos <span
-                                    style="font-weight: normal; font-size: 0.95rem; color: var(--text-secondary);">(Magíster en Explotación de Datos y Gestión
-                                    del Conocimiento, eq. to M.D. in Data Science)</span></h3>
-                            <span class="timeline-date">2024 - Present</span>
-                        </div>
-                        <div class="timeline-company"><a href="https://www.austral.edu.ar/" target="_blank">Universidad
-                                Austral</a>, Buenos Aires, Argentina</div>
-                        <div class="timeline-content">
-                            <p>Curriculum focused on core subjects including Statistics, Data Mining, and Machine
-                                Learning, with emphasis on practical, ethical data usage and decision-making for
-                                professional implementation. Study includes specialized topics such as Advanced
-                                Analytics, MLOps, and the Engineering of Agentic AI systems.</p>
-                        </div>
-                    </div>
+                <div class="spec-body">
+                        <article class="entry">
+                            <div class="entry-head">
+                                <h3>Magister en Ciencia de Datos
+                                <span class="entry-note">Magíster en Explotación de Datos y Gestión del Conocimiento, eq. to M.D. in Data Science</span></h3>
+                                <span class="entry-date">2024 – Present</span>
+                            </div>
+                            <p class="entry-org"><a href="https://www.austral.edu.ar/" target="_blank" rel="noopener">Universidad Austral</a>, Buenos Aires, Argentina</p>
+                            <p class="entry-text">Curriculum focused on core subjects including Statistics, Data Mining, and Machine Learning, with emphasis on practical, ethical data usage and decision-making for professional implementation. Study includes specialized topics such as Advanced Analytics, MLOps, and the Engineering of Agentic AI systems.</p>
+                        </article>
 
-                    <!-- UTN B.S. -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-header">
-                            <h3 class="timeline-title">Ingeniero en Sistemas de Información <span
-                                    style="font-weight: normal; font-size: 0.95rem; color: var(--text-secondary);">(eq.
-                                    to B.S. in Computer Engineering)</span></h3>
-                            <span class="timeline-date">1994 - 1999</span>
-                        </div>
-                        <div class="timeline-company"><a href="https://utn.edu.ar/es/" target="_blank">Universidad
-                                Tecnológica Nacional (UTN)</a>, San Miguel de Tucumán, Argentina</div>
-                        <div class="timeline-content">
-                            <p>Advanced specialization focusing on modern industry topics including Data Science,
-                                Software Quality, Simulation, Artificial Intelligence, and Information Security,
-                                culminating in a Final Project.</p>
-                        </div>
-                    </div>
+                        <article class="entry">
+                            <div class="entry-head">
+                                <h3>Ingeniero en Sistemas de Información
+                                <span class="entry-note">eq. to B.S. in Computer Engineering</span></h3>
+                                <span class="entry-date">1994 – 1999</span>
+                            </div>
+                            <p class="entry-org"><a href="https://utn.edu.ar/es/" target="_blank" rel="noopener">Universidad Tecnológica Nacional (UTN)</a>, San Miguel de Tucumán, Argentina</p>
+                            <p class="entry-text">Advanced specialization focusing on modern industry topics including Data Science, Software Quality, Simulation, Artificial Intelligence, and Information Security, culminating in a Final Project.</p>
+                        </article>
 
-                    <!-- UTN A.S. -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-header">
-                            <h3 class="timeline-title">Analista Universitario de Sistemas <span
-                                    style="font-weight: normal; font-size: 0.95rem; color: var(--text-secondary);">(eq.
-                                    to A.S. in Computer Analysis)</span></h3>
-                            <span class="timeline-date">1994 - 1998</span>
-                        </div>
-                        <div class="timeline-company"><a href="https://utn.edu.ar/es/" target="_blank">Universidad
-                                Tecnológica Nacional (UTN)</a>, San Miguel de Tucumán, Argentina</div>
-                        <div class="timeline-content">
-                            <p>Core curriculum focused on Software Engineering principles, System Architecture Design,
-                                Algorithms and Data Structures, and Database Management, establishing a foundational
-                                expertise for complex enterprise solution roles.</p>
-                        </div>
-                    </div>
+                        <article class="entry">
+                            <div class="entry-head">
+                                <h3>Analista Universitario de Sistemas
+                                <span class="entry-note">eq. to A.S. in Computer Analysis</span></h3>
+                                <span class="entry-date">1994 – 1998</span>
+                            </div>
+                            <p class="entry-org"><a href="https://utn.edu.ar/es/" target="_blank" rel="noopener">Universidad Tecnológica Nacional (UTN)</a>, San Miguel de Tucumán, Argentina</p>
+                            <p class="entry-text">Core curriculum focused on Software Engineering principles, System Architecture Design, Algorithms and Data Structures, and Database Management, establishing a foundational expertise for complex enterprise solution roles.</p>
+                        </article>
                 </div>
             </section>
 
-            <!-- LANGUAGES SECTION -->
-            <section id="languages">
+            <section class="spec" id="languages">
                 <h2>Languages</h2>
-                <div class="languages-grid">
-                    <div class="language-card">
-                        <span class="language-name">Spanish</span>
-                        <span class="language-level">C2 Native</span>
-                    </div>
-                    <div class="language-card">
-                        <span class="language-name">English</span>
-                        <span class="language-level">B2 Fluent</span>
-                    </div>
-                    <div class="language-card">
-                        <span class="language-name">French</span>
-                        <span class="language-level">B2 Upper Int</span>
-                    </div>
-                    <div class="language-card">
-                        <span class="language-name">Portuguese</span>
-                        <span class="language-level">B2 Upper Int</span>
-                    </div>
-                    <div class="language-card">
-                        <span class="language-name">Italian</span>
-                        <span class="language-level">B1 Intermediate</span>
-                    </div>
-                    <div class="language-card">
-                        <span class="language-name">German</span>
-                        <span class="language-level">B1 Intermediate</span>
-                    </div>
+                <div class="spec-body">
+                    <dl class="languages">
+                            <div>
+                                <dt>Spanish</dt>
+                                <dd>C2 Native</dd>
+                            </div>
+                            <div>
+                                <dt>English</dt>
+                                <dd>B2 Fluent</dd>
+                            </div>
+                            <div>
+                                <dt>French</dt>
+                                <dd>B2 Upper Int</dd>
+                            </div>
+                            <div>
+                                <dt>Portuguese</dt>
+                                <dd>B2 Upper Int</dd>
+                            </div>
+                            <div>
+                                <dt>Italian</dt>
+                                <dd>B1 Intermediate</dd>
+                            </div>
+                            <div>
+                                <dt>German</dt>
+                                <dd>B1 Intermediate</dd>
+                            </div>
+                    </dl>
                 </div>
             </section>
 
-            <!-- SKILLS SECTION -->
-            <section id="skills">
-                <h2>Skills &amp; Expertise</h2>
-                <div class="skills-container">
-                    <div class="skill-card">
-                        <h3>Architecture, Governance &amp; Methodology</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Enterprise Architecture (ARIS, ArchiMate, UML)</span>
-                            <span class="skill-tag">RUP</span>
-                            <span class="skill-tag">Design Patterns</span>
-                            <span class="skill-tag">Microservices</span>
-                            <span class="skill-tag">SOA</span>
-                            <span class="skill-tag">Lambda</span>
-                            <span class="skill-tag">Project Management (PMI, Scrum, Kanban, COBIT, ITIL, ACORD)</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-card">
-                        <h3>AI, MLOps &amp; Data Engineering</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">LLM</span>
-                            <span class="skill-tag">RAG</span>
-                            <span class="skill-tag">Agentic AI SWE (Spec Driven Development, GitHub Copilot CLI, Gemini
-                                CLI)</span>
-                            <span class="skill-tag">MLOps</span>
-                            <span class="skill-tag">Time Series Forecasting</span>
-                            <span class="skill-tag">Big Data (Hadoop, Cloudera, Spark, Hive)</span>
-                            <span class="skill-tag">Databases (Oracle, PostgreSQL, MySQL, SQL Server, MongoDB,
-                                HBase)</span>
-                            <span class="skill-tag">Analytics &amp; BI (Python/Jupyter, R/R Studio, Pentaho, Qlik, Power
-                                BI, Excel)</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-card">
-                        <h3>Cloud, DevOps &amp; Orchestration</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">AWS</span>
-                            <span class="skill-tag">Azure</span>
-                            <span class="skill-tag">Google Cloud (GCP)</span>
-                            <span class="skill-tag">Netlify</span>
-                            <span class="skill-tag">Heroku</span>
-                            <span class="skill-tag">CI/CD (GitHub Actions, Jenkins)</span>
-                            <span class="skill-tag">IaC (Terraform)</span>
-                            <span class="skill-tag">Containers &amp; Orchestration (Docker, Kubernetes)</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-card">
-                        <h3>Integration &amp; Middleware</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">REST/SOAP</span>
-                            <span class="skill-tag">API Management</span>
-                            <span class="skill-tag">SOA Suite (Oracle, WebLogic)</span>
-                            <span class="skill-tag">EAI Patterns (JMS, MQSeries)</span>
-                            <span class="skill-tag">MuleSoft</span>
-                            <span class="skill-tag">Application Servers (WildFly, Tomcat)</span>
-                            <span class="skill-tag">Data Transformation (XSLT)</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-card">
-                        <h3>Identity &amp; Security (CIAM)</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">OAuth 2.0</span>
-                            <span class="skill-tag">OpenID Connect (OIDC)</span>
-                            <span class="skill-tag">SAML</span>
-                            <span class="skill-tag">SCIM</span>
-                            <span class="skill-tag">API RBAC Enforcement</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-card">
-                        <h3>Programming &amp; Frameworks</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Java</span>
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">Go</span>
-                            <span class="skill-tag">C#</span>
-                            <span class="skill-tag">C/C++</span>
-                            <span class="skill-tag">Node.js</span>
-                            <span class="skill-tag">Pascal</span>
-                            <span class="skill-tag">Frameworks (.NET, Spring Boot, Express.js)</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-card">
-                        <h3>Web Development &amp; Tools</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">HTML5</span>
-                            <span class="skill-tag">CSS3</span>
-                            <span class="skill-tag">JavaScript</span>
-                            <span class="skill-tag">Bootstrap</span>
-                            <span class="skill-tag">Responsive Design</span>
-                            <span class="skill-tag">XML</span>
-                            <span class="skill-tag">JSON</span>
-                            <span class="skill-tag">Version Control (Git, GitHub)</span>
-                            <span class="skill-tag">IDEs (VS Code, IntelliJ, Eclipse)</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-card">
-                        <h3>Blockchain &amp; IoT</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Ethereum</span>
-                            <span class="skill-tag">Solidity</span>
-                            <span class="skill-tag">Smart Contracts</span>
-                            <span class="skill-tag">DApps</span>
-                            <span class="skill-tag">Web3.js</span>
-                            <span class="skill-tag">Tokenization</span>
-                            <span class="skill-tag">IoT (Arduino, MQTT, Real-time Data Transmission, Sensor
-                                Control)</span>
-                        </div>
+            <section class="spec" id="skills">
+                <h2>Skills</h2>
+                <div class="spec-body">
+                    <div class="skills">
+                            <div>
+                                <h3>Architecture, Governance &amp; Methodology</h3>
+                                <ul class="dots">
+                                    <li>Enterprise Architecture (ARIS, ArchiMate, UML)</li><li>RUP</li><li>Design Patterns</li><li>Microservices</li><li>SOA</li><li>Lambda</li><li>Project Management (PMI, Scrum, Kanban, COBIT, ITIL, ACORD)</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3>AI, MLOps &amp; Data Engineering</h3>
+                                <ul class="dots">
+                                    <li>LLM</li><li>RAG</li><li>Agentic AI SWE (Spec Driven Development, GitHub Copilot CLI, Gemini CLI)</li><li>MLOps</li><li>Time Series Forecasting</li><li>Big Data (Hadoop, Cloudera, Spark, Hive)</li><li>Databases (Oracle, PostgreSQL, MySQL, SQL Server, MongoDB, HBase)</li><li>Analytics &amp; BI (Python/Jupyter, R/R Studio, Pentaho, Qlik, Power BI, Excel)</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3>Cloud, DevOps &amp; Orchestration</h3>
+                                <ul class="dots">
+                                    <li>AWS</li><li>Azure</li><li>Google Cloud (GCP)</li><li>Netlify</li><li>Heroku</li><li>CI/CD (GitHub Actions, Jenkins)</li><li>IaC (Terraform)</li><li>Containers &amp; Orchestration (Docker, Kubernetes)</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3>Integration &amp; Middleware</h3>
+                                <ul class="dots">
+                                    <li>REST/SOAP</li><li>API Management</li><li>SOA Suite (Oracle, WebLogic)</li><li>EAI Patterns (JMS, MQSeries)</li><li>MuleSoft</li><li>Application Servers (WildFly, Tomcat)</li><li>Data Transformation (XSLT)</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3>Identity &amp; Security (CIAM)</h3>
+                                <ul class="dots">
+                                    <li>OAuth 2.0</li><li>OpenID Connect (OIDC)</li><li>SAML</li><li>SCIM</li><li>API RBAC Enforcement</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3>Programming &amp; Frameworks</h3>
+                                <ul class="dots">
+                                    <li>Java</li><li>Python</li><li>Go</li><li>C#</li><li>C/C++</li><li>Node.js</li><li>Pascal</li><li>Frameworks (.NET, Spring Boot, Express.js)</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3>Web Development &amp; Tools</h3>
+                                <ul class="dots">
+                                    <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Bootstrap</li><li>Responsive Design</li><li>XML</li><li>JSON</li><li>Version Control (Git, GitHub)</li><li>IDEs (VS Code, IntelliJ, Eclipse)</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3>Blockchain &amp; IoT</h3>
+                                <ul class="dots">
+                                    <li>Ethereum</li><li>Solidity</li><li>Smart Contracts</li><li>DApps</li><li>Web3.js</li><li>Tokenization</li><li>IoT (Arduino, MQTT, Real-time Data Transmission, Sensor Control)</li>
+                                </ul>
+                            </div>
                     </div>
                 </div>
             </section>
+        </div>
+    </main>
 
-            <div style="margin-top: 3rem; display: flex; justify-content: space-between;">
-                <a href="#top" class="back-link">&uarr; Back to Top</a>
-                <a href="index.html" class="back-link">&larr; Home</a>
-            </div>
+    <footer class="footer">
+        <div class="wrap">
+            <p>Copyright &copy; 2026 Jorge Nicolau</p>
+            <nav aria-label="Elsewhere">
+                <a href="https://www.linkedin.com/in/jorgenicolau/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://github.com/georgsmeinung" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://github.com/georgsmeinung/georgsmeinung.github.io/tree/modern" target="_blank" rel="noopener">Source</a>
+            </nav>
+        </div>
+    </footer>
 
-            <footer>
-                <p>
-                    &copy;2026 by Jorge Nicolau - <a
-                        href="https://github.com/georgsmeinung/georgsmeinung.github.io/tree/modern"
-                        target="_blank">v2026.1023</a>
-                </p>
-            </footer>
-        </main>
-    </div>
-
-    <!-- Theme toggling script -->
-    <script>
-        const toggleCheckbox = document.getElementById('theme-toggle-checkbox');
-
-        // Initial setup based on current theme attribute
-        const currentTheme = document.documentElement.getAttribute('data-theme');
-        if (currentTheme === 'dark') {
-            toggleCheckbox.checked = true;
-        }
-
-        toggleCheckbox.addEventListener('change', function () {
-            if (this.checked) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                localStorage.setItem('theme', 'dark');
-            } else {
-                document.documentElement.setAttribute('data-theme', 'light');
-                localStorage.setItem('theme', 'light');
-            }
-        });
-    </script>
-
-    <!-- Three.js Library & Geodesic Background -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="js/geodesic-bg.js"></script>
+    <script src="js/site.js"></script>
 </body>
 
 </html>
