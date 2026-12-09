@@ -4,6 +4,9 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Projects — Jorge Nicolau</title>
     <meta name="description" content="Selected projects by Jorge Nicolau: academic research, AI and data, IoT and open data." />
     <link rel="icon" href="images/favicon.svg" />
@@ -11,14 +14,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles/styles.css" />
-    <script>
-        (function () {
-            try {
-                var t = localStorage.getItem('theme');
-                if (t) document.documentElement.setAttribute('data-theme', t);
-            } catch (e) { }
-        })();
-    </script>
+    <script src="js/theme-init.js"></script>
 </head>
 
 <body>
