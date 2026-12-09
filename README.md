@@ -25,11 +25,11 @@ This style was **composed with generative AI**. The layout, styles, scripts, and
 
 - `index.html` — Homepage with introduction, bio, and key facts.
 - `projects.html` — Selected projects with short descriptions, technologies, and outbound links.
-- `resume.html` — Resume: profile, experience, education, languages, and skills.
+- `resume.html` — Resume: profile, experience, education, languages, and skills. Its `<main>` element is generated from the Markdown; don't edit it by hand.
 - `styles/styles.css` — Stylesheet with design tokens, layout, themes, and print rules.
 - `js/site.js` — Theme toggle and navigation bar behavior.
-- `jorge-nicolau-resume.md` — Resume content in Markdown; the source for the PDF.
-- `jorge-nicolau-resume.pdf` — Downloadable resume, styled like the site. Rebuild it after editing the Markdown with `python tools/resume-pdf/build.py` (needs Microsoft Edge or Google Chrome).
-- `tools/resume-pdf/` — PDF build script and its print stylesheet.
+- `jorge-nicolau-resume.md` — Resume content in Markdown: the single source for the resume page and the PDF.
+- `jorge-nicolau-resume.pdf` — Downloadable resume, styled like the site. After editing the Markdown, run `python tools/resume-pdf/build.py` (needs Microsoft Edge or Google Chrome): it rebuilds the PDF and `resume.html`, and stamps the PDF and the Markdown with the build date as `vYYYY.MMDD`.
+- `tools/resume-pdf/` — Resume build script and the PDF's print stylesheet.
 - `images/` — Portrait and favicon.
 - `CNAME` — Custom domain routing configuration.

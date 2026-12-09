@@ -159,6 +159,21 @@ a {
   widows: 3;
 }
 
+.entry-focus {
+  margin-top: 1.5mm;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.entry-focus .label {
+  margin-right: 1.5mm;
+  color: var(--text-tertiary);
+  font-size: 7pt;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 /* Languages */
 
 .languages {
